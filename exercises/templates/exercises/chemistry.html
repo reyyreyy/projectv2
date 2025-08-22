@@ -1,0 +1,24 @@
+<!doctype html><html><body>
+  <h1>Chemistry Courses – Exercise Generator</h1>
+  <p><a href="/students/">⬅ Back to Student Dashboard</a></p>
+
+  <form method="post">{% csrf_token %}
+    <p><label>Topic / chapter:
+      <input name="prompt" placeholder="e.g., Acid-base titration" value="{{ prompt|default:'' }}" required>
+    </label></p>
+    <p><label>Difficulty:
+      <select name="difficulty">
+        <option value="easy"   {% if difficulty == "easy" %}selected{% endif %}>Easy</option>
+        <option value="medium" {% if difficulty == "medium" %}selected{% endif %}>Medium</option>
+        <option value="hard"   {% if difficulty == "hard" %}selected{% endif %}>Hard</option>
+      </select>
+    </label></p>
+    <button type="submit">Generate exercises</button>
+  </form>
+
+  {% if generated %}
+    <hr>
+    <h2>Generated</h2>
+    <pre style="white-space:pre-wrap">{{ generated }}</pre>
+  {% endif %}
+</body></html>
